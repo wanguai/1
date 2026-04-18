@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>💕 你的命中对象测试</title>
+<meta name="description" content="30题揭秘你的理想型，含流量小生彩蛋！">
+<meta property="og:title" content="💕 你的命中对象测试">
+<meta property="og:description" content="30题揭秘你的理想型，含流量小生彩蛋！快来测测你的命中注定～">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:#fff9fc;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#1a1a1a}
+  #app{max-width:480px;margin:0 auto;padding:1.5rem 1rem 4rem;min-height:100vh}
+
+  /* Header */
+  .header{text-align:center;padding:2.5rem 0 1.5rem}
+  .header-badge{display:inline-block;font-size:11px;padding:4px 12px;border-radius:20px;background:#FBEAF0;color:#993556;margin-bottom:12px;letter-spacing:1px}
+  .header h1{font-size:24px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+  .header p{font-size:13px;color:#888;line-height:1.6}
+
+  /* Progress */
+  .progress-wrap{margin-bottom:1.5rem}
+  .progress-bar{height:5px;background:#f0e8f5;border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#C9A5E8,#F4A0C0);border-radius:3px;transition:width 0.35s cubic-bezier(.4,0,.2,1)}
+  .progress-text{font-size:11px;color:#aaa;text-align:right;margin-top:5px}
+
+  /* Question card */
+  .question-card{background:#fff;border:1px solid #f2e4f7;border-radius:18px;padding:1.5rem 1.25rem;margin-bottom:1rem;box-shadow:0 2px 16px rgba(212,83,126,.06)}
+  .q-tag{font-size:11px;padding:3px 10px;border-radius:20px;background:#FBEAF0;color:#993556;display:inline-block;margin-bottom:10px;font-weight:500;letter-spacing:.5px}
+  .q-num{font-size:11px;color:#ccc;float:right;margin-top:2px}
+  .q-text{font-size:16px;color:#1a1a1a;line-height:1.65;font-weight:500;margin-top:4px;clear:both}
+
+  /* Options */
+  .options{display:flex;flex-direction:column;gap:9px;margin-top:1.1rem}
+  .opt{border:1px solid #ede5f5;border-radius:12px;padding:13px 15px;font-size:14px;color:#444;background:#fff;cursor:pointer;text-align:left;transition:all .18s;line-height:1.5;display:flex;align-items:center;gap:10px}
+  .opt-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid #ddd;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s}
+  .opt:hover{border-color:#D4537E;background:#fff5f8}
+  .opt:hover .opt-dot{border-color:#D4537E}
+  .opt.selected{border-color:#D4537E;background:#fff0f5;color:#993556}
+  .opt.selected .opt-dot{border-color:#D4537E;background:#D4537E}
+  .opt.selected .opt-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;display:block}
+
+  /* Nav */
+  .nav-btns{display:flex;gap:10px;margin-top:1rem}
+  .btn{flex:1;padding:13px;border-radius:12px;font-size:15px;cursor:pointer;border:1px solid #ede5f5;background:#fff;color:#888;transition:all .18s;font-weight:500}
+  .btn:hover{background:#f9f0fb;color:#993556;border-color:#D4537E}
+  .btn.primary{background:linear-gradient(135deg,#D4537E,#B03A60);border-color:transparent;color:#fff}
+  .btn.primary:hover{background:linear-gradient(135deg,#C04570,#993556);transform:translateY(-1px);box-shadow:0 4px 16px rgba(176,58,96,.25)}
+  .btn.primary:active{transform:translateY(0)}
+  .btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+  /* Result */
+  .result-wrap{display:none;animation:fadeIn .4s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .result-hero{text-align:center;padding:2rem 1rem 1.5rem;background:#fff;border:1px solid #f2e4f7;border-radius:18px;margin-bottom:12px;box-shadow:0 2px 16px rgba(212,83,126,.06)}
+  .result-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(135deg,#fce4f0,#ede0fd)}
+  .result-title-badge{font-size:11px;padding:3px 10px;border-radius:20px;background:#FBEAF0;color:#993556;display:inline-block;margin-bottom:8px;letter-spacing:.5px}
+  .result-type{font-size:23px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+  .result-sub{font-size:13px;color:#888;margin-bottom:12px}
+  .height-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;background:#EAF3DE;color:#3B6D11;font-size:13px;font-weight:500}
+
+  .result-scores{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+  .score-card{background:#fff;border:1px solid #f2e4f7;border-radius:12px;padding:13px;text-align:center}
+  .score-label{font-size:11px;color:#aaa;margin-bottom:5px;letter-spacing:.3px}
+  .score-val{font-size:21px;font-weight:600;color:#1a1a1a}
+
+  .result-section{background:#fff;border:1px solid #f2e4f7;border-radius:16px;padding:1.25rem;margin-bottom:12px;box-shadow:0 1px 8px rgba(212,83,126,.04)}
+  .result-section h3{font-size:12px;font-weight:500;color:#bbb;margin-bottom:9px;letter-spacing:.5px;text-transform:uppercase}
+  .result-section p{font-size:14px;color:#444;line-height:1.75}
+  .tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:12px;padding:4px 11px;border-radius:20px;background:#EEEDFE;color:#534AB7;font-weight:500}
+
+  /* Easter egg */
+  .easter-egg{background:linear-gradient(135deg,#fff0f5,#f4edff);border:1.5px solid #F4A0C0;border-radius:18px;padding:1.5rem;margin-bottom:12px;text-align:center;display:none;animation:eggPop .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes eggPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .egg-sparkle{font-size:32px;margin-bottom:10px;display:block}
+  .egg-title{font-size:13px;color:#993556;font-weight:600;margin-bottom:8px;letter-spacing:.3px}
+  .egg-celeb{font-size:22px;font-weight:700;color:#D4537E;margin-bottom:8px}
+  .egg-text{font-size:13px;color:#666;line-height:1.65}
+
+  /* Action buttons */
+  .action-row{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .share-btn{width:100%;padding:14px;border-radius:13px;font-size:15px;cursor:pointer;font-weight:600;letter-spacing:.3px;transition:all .18s;border:none}
+  .share-btn.pink{background:linear-gradient(135deg,#D4537E,#B03A60);color:#fff}
+  .share-btn.pink:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(176,58,96,.28)}
+  .share-btn.outline{background:#fff;border:1.5px solid #D4537E;color:#D4537E}
+  .share-btn.outline:hover{background:#fff0f5}
+  .share-hint{text-align:center;font-size:12px;color:#bbb;margin-top:10px;line-height:1.6}
+
+  /* QR overlay */
+  .qr-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem}
+  .qr-overlay.show{display:flex}
+  .qr-box{background:#fff;border-radius:20px;padding:2rem 1.5rem;max-width:320px;width:100%;text-align:center}
+  .qr-box h3{font-size:17px;font-weight:600;margin-bottom:6px}
+  .qr-box p{font-size:13px;color:#888;margin-bottom:1.2rem;line-height:1.6}
+  #qr-canvas{border-radius:12px;border:1px solid #f0e8f5}
+  .qr-url{font-size:11px;color:#aaa;margin-top:10px;word-break:break-all;padding:0 .5rem}
+  .qr-close{margin-top:1.2rem;padding:11px 28px;border-radius:12px;border:1px solid #ede5f5;background:#fff;color:#888;font-size:14px;cursor:pointer;font-weight:500}
+  .qr-close:hover{background:#f9f0fb;color:#993556}
+
+  /* Deploy hint */
+  .deploy-box{background:#f9f9f9;border:1px dashed #e0d5f0;border-radius:14px;padding:1.2rem;margin-top:12px;font-size:12px;color:#888;line-height:1.8}
+  .deploy-box b{color:#993556}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- QUIZ -->
+  <div id="quiz-wrap">
+    <div class="header">
+      <div class="header-badge">小红书专属测试</div>
+      <h1>💕 你的命中对象测试</h1>
+      <p>30题揭秘你的理想型<br>含流量小生隐藏彩蛋 · 快去测测～</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+      <div class="progress-text" id="prog-text">第 1 题 / 共 30 题</div>
+    </div>
+    <div class="question-card">
+      <span class="q-tag" id="q-tag">星座</span>
+      <span class="q-num" id="q-num">01</span>
+      <p class="q-text" id="q-text"></p>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" id="prev-btn" onclick="prevQ()" disabled style="flex:0.6">← 上一题</button>
+      <button class="btn primary" id="next-btn" onclick="nextQ()" disabled>下一题 →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-wrap" id="result-wrap">
+    <div class="result-hero">
+      <div class="result-avatar" id="res-avatar"></div>
+      <div class="result-title-badge">测试结果</div>
+      <div class="result-type" id="res-type"></div>
+      <div class="result-sub" id="res-sub"></div>
+      <div class="height-badge" id="res-height"></div>
+    </div>
+
+    <div class="result-scores" id="res-scores"></div>
+
+    <div class="result-section">
+      <h3>他的性格画像</h3>
+      <p id="res-personality"></p>
+      <div class="tag-list" id="res-tags"></div>
+    </div>
+    <div class="result-section">
+      <h3>你们的相处模式</h3>
+      <p id="res-dynamic"></p>
+    </div>
+    <div class="result-section">
+      <h3>命中注定的时机</h3>
+      <p id="res-timing"></p>
+    </div>
+
+    <div class="easter-egg" id="easter-egg">
+      <span class="egg-sparkle">🎉</span>
+      <div class="egg-title">彩蛋解锁！你的命中注定竟然是…</div>
+      <div class="egg-celeb" id="egg-celeb"></div>
+      <div class="egg-text" id="egg-text"></div>
+    </div>
+
+    <div class="action-row">
+      <button class="share-btn pink" onclick="shareResult()">📸 截图分享到小红书</button>
+      <button class="share-btn outline" onclick="showQR()">📲 生成分享二维码</button>
+      <button class="share-btn outline" onclick="restart()">↺ 再测一次</button>
+    </div>
+    <p class="share-hint">把二维码截图发给朋友，让她们也来测测自己的命中对象～</p>
+
+    <div class="deploy-box" id="deploy-hint" style="display:none">
+      <b>💡 如何让朋友扫码访问？</b><br>
+      1. 将此 HTML 文件上传到 <b>GitHub Pages</b> 或 <b>Vercel</b>（免费）<br>
+      2. 获得公开网址后，二维码即可在线扫描使用<br>
+      3. 或直接把 HTML 文件发给朋友，在手机浏览器打开即可
+    </div>
+  </div>
+</div>
+
+<!-- QR Overlay -->
+<div class="qr-overlay" id="qr-overlay" onclick="hideQR(event)">
+  <div class="qr-box">
+    <h3>📲 分享二维码</h3>
+    <p>截图保存二维码，发到小红书<br>朋友扫描即可开始测试～</p>
+    <canvas id="qr-canvas" width="200" height="200"></canvas>
+    <div class="qr-url" id="qr-url-text"></div>
+    <br>
+    <button class="qr-close" onclick="hideQR()">关闭</button>
+  </div>
+</div>
+
+<script>
+/* ── Data ── */
+const questions=[
+  {tag:"星座",text:"你最欣赏哪种星座特质？",opts:["火象的激情与冲劲","土象的稳重与踏实","风象的聪明与幽默","水象的细腻与共情"],vals:[2,1,3,0]},
+  {tag:"星座",text:"你觉得哪种星座组合最配你？",opts:["对立星座，互补吸引","相邻星座，性情相近","同元素星座，灵魂共鸣","什么星座不重要，感觉对就行"],vals:[2,1,3,0]},
+  {tag:"塔罗",text:"抽到哪张塔罗牌你最心动？",opts:["恋人牌 — 两情相悦","星星牌 — 充满希望","命运之轮 — 缘分天定","战车牌 — 他主动追你"],vals:[0,3,1,2]},
+  {tag:"塔罗",text:"塔罗说你的爱情阻碍是什么？",opts:["太理性，放不开自己","太感性，容易受伤","太忙，没时间谈恋爱","太挑剔，标准太高"],vals:[1,0,2,3]},
+  {tag:"塔罗",text:"如果用一张塔罗描述你的理想型，你选？",opts:["皇帝牌 — 有主见有气场","魔术师牌 — 多才多艺","教皇牌 — 温柔有原则","愚者牌 — 浪漫又自由"],vals:[2,3,1,0]},
+  {tag:"身高外形",text:"你理想的对象身高范围是？",opts:["175cm以下，刚好合适","175-180cm，黄金比例","180-185cm，微微仰头看他","185cm以上，超级高挑"],vals:[0,1,2,3]},
+  {tag:"身高外形",text:"你更偏好哪种身材？",opts:["清瘦修长型","运动健壮型","微胖可爱型","随意，内在更重要"],vals:[3,2,0,1]},
+  {tag:"身高外形",text:"对象的颜值你更在意哪个部位？",opts:["眼睛，要有神","嘴唇，弧度好看","手，要修长好看","整体气质，不看局部"],vals:[0,1,2,3]},
+  {tag:"性格",text:"你希望对象是哪种类型？",opts:["冷淡高冷型，越难追越上头","温柔体贴型，细心照顾你","搞笑活宝型，天天逗你开心","成熟稳重型，给你安全感"],vals:[3,0,1,2]},
+  {tag:"性格",text:"遇到争吵，你希望对方怎么做？",opts:["立刻道歉哄你","冷静分析谁对谁错","给彼此空间冷静","一起找解决方案"],vals:[0,2,3,1]},
+  {tag:"性格",text:"你更能接受对方的哪个小缺点？",opts:["有点粗心，记不住小事","有点社牛，人缘太好","有点宅，不爱出门","有点固执，爱坚持己见"],vals:[1,3,0,2]},
+  {tag:"性格",text:"他说"我不太擅长表达爱意"，你的反应？",opts:["理解，行动比语言重要","有点失落但可以接受","会主动引导他表达","直接pass，表达是基本"],vals:[1,2,3,0]},
+  {tag:"人生观",text:"你认为爱情和事业的关系是？",opts:["爱情第一，爱的人比什么都重要","事业第一，有能力才能给对方幸福","两者并重，缺一不可","随缘，顺其自然就好"],vals:[0,2,1,3]},
+  {tag:"人生观",text:"你觉得一段好的感情应该是？",opts:["两个人完全融合，你中有我","保持各自独立，有空间有边界","共同成长，一起变更好","平淡生活，细水长流"],vals:[0,3,1,2]},
+  {tag:"人生观",text:"面对未来，你更倾向于？",opts:["计划一切，有掌控感","随机应变，活在当下","梦想远大，敢想敢做","脚踏实地，一步一步来"],vals:[2,3,0,1]},
+  {tag:"人生观",text:"哪句话最接近你的爱情观？",opts:["爱了就全力以赴，不爱了就放手","爱情要经营，需要两个人一起努力","遇到对的人，一切自然而然","我不太相信一生一世，活在当下"],vals:[0,1,2,3]},
+  {tag:"日常偏好",text:"约会你最喜欢哪种方式？",opts:["深夜便利店+漫无目的散步","精心准备的烛光晚餐","剧本杀/密室，一起闯关","宅家煲剧，叫外卖"],vals:[3,0,2,1]},
+  {tag:"日常偏好",text:"你希望他给你发哪种消息最多？",opts:["早晚安+睡前语音","随手拍的生活小图","搞笑表情包和段子","深夜发的思念消息"],vals:[0,1,2,3]},
+  {tag:"日常偏好",text:"对方送礼物你更喜欢哪种方式？",opts:["记住你说过的每个细节然后惊喜","大方买贵的，展示诚意","自己亲手做的，满是心意","一起去挑，你喜欢就行"],vals:[3,2,0,1]},
+  {tag:"日常偏好",text:"他在你面前的状态你更喜欢？",opts:["永远体面，高冷形象","在别人面前高冷，只在你面前放松","永远活泼开朗","真实随意，不装"],vals:[3,0,1,2]},
+  {tag:"直觉感应",text:"第一眼见到这个人，你会被哪个吸引？",opts:["气场，站在那里就很特别","眼神，看你一眼就心跳","声音，开口说话就沦陷","笑容，一笑整个世界都亮了"],vals:[2,3,0,1]},
+  {tag:"直觉感应",text:"你的直觉告诉你，他是哪种人？",opts:["表面冷淡内心炽热","表里如一的坦诚人","深不可测，越了解越着迷","简单纯粹，不复杂"],vals:[3,1,2,0]},
+  {tag:"自我认知",text:"你在感情中通常是？",opts:["主动方，喜欢就追","被动方，等对方表白","互相试探，慢慢靠近","完全随缘，不刻意"],vals:[2,0,1,3]},
+  {tag:"自我认知",text:"朋友眼中你谈恋爱时会？",opts:["认真投入，全身心付出","保持理智，不轻易动心","越谈越像妈，无微不至","表面冷静，内心戏超多"],vals:[0,1,3,2]},
+  {tag:"自我认知",text:"你觉得自己在感情里最需要的是？",opts:["被珍视，感受到自己的重要性","被理解，有人懂你的所有情绪","被陪伴，不孤单就好","被欣赏，他以你为傲"],vals:[0,3,1,2]},
+  {tag:"宇宙信号",text:"你相信缘分吗？",opts:["完全相信，老天爷安排好的","有一点相信，但人要主动争取","不太相信，感情靠经营","完全不信，我只信眼缘"],vals:[0,1,2,3]},
+  {tag:"宇宙信号",text:"你觉得遇见对的人是？",opts:["一瞬间就知道，怦然心动","慢慢发现，越处越喜欢","朋友介绍，意外之喜","还没遇见，但我在等"],vals:[0,1,2,3]},
+  {tag:"宇宙信号",text:"你有没有为某个人做过超出自己性格的事？",opts:["有！为他变成了另一个人","有一点，会更主动一些","几乎没有，保持自我","没有，我不会为谁改变"],vals:[0,1,2,3]},
+  {tag:"彩蛋题",text:"如果可以选一个场景认识，你选？",opts:["深夜图书馆相遇，他借了你的笔","便利店，他帮你拿了高处的东西","雨天，他把伞递给了你","电梯，眼神对上的一瞬间"],vals:[3,1,0,2]},
+  {tag:"彩蛋题",text:"他给你发的最后一条消息是？",opts:["「今天有没有想我」","发了一个没有文字的月亮表情","「你到家了吗」","「我在楼下」"],vals:[0,3,2,1]}
+];
+
+const resultTypes=[
+  {type:"月光温柔系",emoji:"🌙",sub:"他安静，但眼里只有你",height:"175–180cm",looksScore:87,matchPct:94,timing_emoji:"🌸",personality:"他不是最热闹的那个，但永远是最先发现你情绪的那个。安静、有分寸，不会轻易表白，但一旦认定就不会动摇。他的温柔是渗进骨子里的，不声张，不表演。",dynamic:"你们会有很多沉默，但那种沉默是舒服的。他不擅长说甜言蜜语，但他记得你随口说的每一件小事。相处久了你会发现，他早就把你放在心里很重要的位置了。",timing:"他会在某个平凡的傍晚突然出现，让你觉得等这么久值了。可能是朋友聚会，可能是某个你以为会无聊的场合。",tags:["话少但暖心","高情商","记性好","不黏人但很在意你","细节控"],egg:{chance:0.22,celeb:"宋亚轩",text:"你的命中注定和宋亚轩同款气场——冷淡外表下藏着满满的宝藏感，越相处越上头，让你根本停不下来。"}},
+  {type:"阳光活力系",emoji:"☀️",sub:"他笑起来整个世界都亮了",height:"178–183cm",looksScore:91,matchPct:97,timing_emoji:"✨",personality:"他是那种走进人群里所有人都会注意到的人——不是因为他最帅，而是他的气场太正。爱笑，爱闹，但对你的认真让你觉得自己是全世界最特别的人。",dynamic:"你们不会腻，因为他总有新花样。争吵不超过一天，因为他根本忍不住先哄你。他的世界很大，但你永远是正中心。",timing:"你们可能是在最没想到的场合认识的，然后突然就确定了彼此。那一瞬间你会知道，就是他了。",tags:["超级社牛","会哄人","行动力强","笑起来超好看","暖男本男"],egg:{chance:0.20,celeb:"张凌赫",text:"恭喜！你的命中注定和张凌赫同款——帅气阳光、主动热情，让你每天都像在谈恋爱的第一天，根本不想醒。"}},
+  {type:"高冷学霸系",emoji:"📚",sub:"他难追，但追到了就是定制款",height:"180–185cm",looksScore:89,matchPct:91,timing_emoji:"🌙",personality:"第一眼你以为他很冷漠，但其实他只是话少、认真、有点慢热。他不会轻易喜欢一个人，但喜欢了就会用行动来证明。聪明，有自己的世界观，和他聊天总能学到新东西。",dynamic:"他提建议，你做决定，他默默执行。偶尔他会突然说一句很甜的话让你猝不及防，然后迅速恢复冷静，好像什么都没说过。",timing:"你们可能有一段时间的暧昧期，然后某个瞬间他突然就越界了，让你措手不及——用最冷静的语气说了最动人的话。",tags:["慢热但认真","高智商","话少话精","偶尔超甜","宝藏男"],egg:{chance:0.18,celeb:"王安于",text:"你的理想型和王安于高度重合——清冷文艺、有深度，越接触越觉得是宝藏，越了解越难以自拔。"}},
+  {type:"成熟稳重系",emoji:"🌿",sub:"他给你的安全感是别人给不了的",height:"176–182cm",looksScore:85,matchPct:93,timing_emoji:"💫",personality:"不用花言巧语，他的安全感来自实实在在的行动。有责任心，处理问题冷静，不爱在感情里玩小心机。可能不是最浪漫的，但他是那个出事了第一个冲过来的人。",dynamic:"他不会天天腻歪，但你知道他永远在。两个人的关系稳稳的，不刺激但很踏实。他爱你的方式是：在你需要的时候，他就在。",timing:"他出现的时候你可能刚经历了什么低谷，他是那种让你觉得一切都会好的人。不知不觉你就依赖他了。",tags:["超有安全感","处理问题稳","不油腻","长情","靠得住"],egg:{chance:0.15,celeb:"丁禹兮",text:"你命中注定的他和丁禹兮同款气质——温润如玉、成熟可靠，在你最需要的时候默默出现，守护你。"}}
+];
+
+let current=0,answers=new Array(30).fill(null);
+
+function renderQ(){
+  const q=questions[current];
+  document.getElementById('q-tag').textContent=q.tag;
+  document.getElementById('q-num').textContent=String(current+1).padStart(2,'0');
+  document.getElementById('q-text').textContent=q.text;
+  const opts=document.getElementById('options');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(answers[current]===i?' selected':'');
+    btn.innerHTML=`<span class="opt-dot">${answers[current]===i?'<span style="width:6px;height:6px;border-radius:50%;background:#fff;display:block;margin:auto"></span>':''}</span>${o}`;
+    btn.onclick=()=>selectOpt(i);
+    opts.appendChild(btn);
+  });
+  const pct=Math.round((current/30)*100);
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('prog-text').textContent='第 '+(current+1)+' 题 / 共 30 题';
+  document.getElementById('prev-btn').disabled=current===0;
+  const nb=document.getElementById('next-btn');
+  nb.disabled=answers[current]===null;
+  nb.textContent=current===29?'✨ 查看我的结果':'下一题 →';
+}
+
+function selectOpt(i){
+  answers[current]=i;
+  document.querySelectorAll('.opt').forEach((b,idx)=>{
+    b.classList.toggle('selected',idx===i);
+    const dot=b.querySelector('.opt-dot');
+    if(dot) dot.innerHTML=idx===i?'<span style="width:6px;height:6px;border-radius:50%;background:#fff;display:block;margin:auto"></span>':'';
+  });
+  document.getElementById('next-btn').disabled=false;
+}
+
+function nextQ(){
+  if(answers[current]===null)return;
+  if(current===29){showResult();return;}
+  current++;renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevQ(){if(current>0){current--;renderQ();window.scrollTo({top:0,behavior:'smooth'});}}
+
+function calcResult(){
+  const s=[0,0,0,0];
+  answers.forEach((a,qi)=>{if(a!==null){const v=questions[qi].vals[a];if(v>=0&&v<4)s[v]++;}});
+  let best=0;s.forEach((v,i)=>{if(v>s[best])best=i;});
+  return best;
+}
+
+function showResult(){
+  const idx=calcResult();
+  const r=resultTypes[idx];
+  document.getElementById('quiz-wrap').style.display='none';
+  const rw=document.getElementById('result-wrap');
+  rw.style.display='block';
+  document.getElementById('res-avatar').textContent=r.emoji;
+  document.getElementById('res-type').textContent=r.type;
+  document.getElementById('res-sub').textContent=r.sub;
+  document.getElementById('res-height').innerHTML='📏 '+r.height+'&nbsp;&nbsp;✨ 颜值分 '+r.looksScore+'分';
+  document.getElementById('res-scores').innerHTML=
+    `<div class="score-card"><div class="score-label">颜值评分</div><div class="score-val" style="color:#D4537E">${r.looksScore}分</div></div>`+
+    `<div class="score-card"><div class="score-label">身高区间</div><div class="score-val" style="font-size:15px;padding-top:6px">${r.height}</div></div>`+
+    `<div class="score-card"><div class="score-label">契合度</div><div class="score-val" style="color:#534AB7">${r.matchPct}%</div></div>`+
+    `<div class="score-card"><div class="score-label">缘分指数</div><div class="score-val">${r.timing_emoji}${r.timing_emoji}${r.timing_emoji}</div></div>`;
+  document.getElementById('res-personality').textContent=r.personality;
+  const tl=document.getElementById('res-tags');
+  tl.innerHTML='';r.tags.forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;tl.appendChild(s);});
+  document.getElementById('res-dynamic').textContent=r.dynamic;
+  document.getElementById('res-timing').textContent=r.timing;
+  if(Math.random()<r.egg.chance){
+    const eg=document.getElementById('easter-egg');
+    eg.style.display='block';
+    document.getElementById('egg-celeb').textContent=r.egg.celeb+' 同款 💕';
+    document.getElementById('egg-text').textContent=r.egg.text;
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restart(){
+  current=0;answers=new Array(30).fill(null);
+  document.getElementById('result-wrap').style.display='none';
+  document.getElementById('quiz-wrap').style.display='block';
+  document.getElementById('easter-egg').style.display='none';
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function shareResult(){
+  if(navigator.share){
+    navigator.share({title:'💕 你的命中对象测试',text:'我测出来了我的命中注定！快来测测你的～',url:window.location.href}).catch(()=>{});
+  } else {
+    alert('请截图当前页面分享到小红书吧～ 📸');
+  }
+}
+
+/* ── QR Code Generator (pure JS, no lib) ── */
+function showQR(){
+  const overlay=document.getElementById('qr-overlay');
+  overlay.classList.add('show');
+  const url=window.location.href;
+  document.getElementById('qr-url-text').textContent=url;
+  generateQR(url,'qr-canvas');
+  document.getElementById('deploy-hint').style.display='block';
+}
+function hideQR(e){
+  if(!e||e.target===document.getElementById('qr-overlay')||e.currentTarget===document.querySelector('.qr-close')){
+    document.getElementById('qr-overlay').classList.remove('show');
+  }
+}
+
+/* Minimal QR code renderer using qrcodejs via CDN */
+function generateQR(url,canvasId){
+  const canvas=document.getElementById(canvasId);
+  const ctx=canvas.getContext('2d');
+  canvas.width=200;canvas.height=200;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,200,200);
+
+  /* Load qrcode lib dynamically */
+  if(window.QRCode){
+    renderQRNow(url,canvas,ctx);
+  } else {
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    s.onload=()=>renderQRNow(url,canvas,ctx);
+    s.onerror=()=>drawFallbackQR(ctx,url);
+    document.head.appendChild(s);
+  }
+}
+
+function renderQRNow(url,canvas,ctx){
+  const tmp=document.createElement('div');
+  tmp.style.display='none';
+  document.body.appendChild(tmp);
+  try{
+    new QRCode(tmp,{text:url,width:200,height:200,colorDark:'#1a1a1a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+    setTimeout(()=>{
+      const img=tmp.querySelector('img')||tmp.querySelector('canvas');
+      if(img){
+        const i=new Image();
+        i.onload=()=>{ctx.clearRect(0,0,200,200);ctx.fillStyle='#fff';ctx.fillRect(0,0,200,200);ctx.drawImage(i,0,0,200,200);};
+        i.src=img.src||(img.toDataURL&&img.toDataURL());
+        if(!i.src&&img.tagName==='CANVAS'){ctx.drawImage(img,0,0,200,200);}
+      }
+      document.body.removeChild(tmp);
+    },300);
+  }catch(e){document.body.removeChild(tmp);drawFallbackQR(ctx,url);}
+}
+
+function drawFallbackQR(ctx,url){
+  ctx.fillStyle='#1a1a1a';
+  ctx.font='bold 13px sans-serif';ctx.textAlign='center';
+  ctx.fillText('请部署后',100,85);
+  ctx.fillText('扫码访问',100,105);
+  ctx.font='10px sans-serif';ctx.fillStyle='#aaa';
+  ctx.fillText('本地文件无法生成二维码',100,130);
+}
+
+renderQ();
+</script>
+</body>
+</html>
